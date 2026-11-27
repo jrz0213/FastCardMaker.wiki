@@ -1,0 +1,58 @@
+# 本地 TTS 快速安装（Qwen3-TTS）
+
+本教程先安装插件，再配置一个使用预设音色的本地模型。首次下载模型需要联网和磁盘空间，首次加载可能较慢。操作遇到问题时，请参考 [按系统手动安装](Manual-TTS-Setup) 和 [本地 TTS 使用说明](Local-TTS)。
+
+## 1. 准备插件和 Python
+
+1. 安装 FastCard Maker 并重启 Anki，进入 **FastCM → 选项 → TTS 配置**。
+2. 安装 [Python 3.12](https://www.python.org/downloads/)。Windows 安装时勾选 **Add Python to PATH**；Ubuntu 可以使用系统提供的 Python 和 venv，详见手动教程。
+3. 打开终端：Windows 按 **Win + R**，输入 `powershell`；macOS 按 **Command + 空格**，输入“终端”；Ubuntu 按 **Ctrl + Alt + T**。
+
+## 2. 安装运行环境
+
+Windows PowerShell，逐行运行：
+
+```powershell
+mkdir "$env:USERPROFILE\fastcm-tts"
+py -3.12 -m venv "$env:USERPROFILE\fastcm-tts\venv"
+& "$env:USERPROFILE\fastcm-tts\venv\Scripts\python.exe" -m pip install -U pip
+& "$env:USERPROFILE\fastcm-tts\venv\Scripts\python.exe" -m pip install qwen-tts
+& "$env:USERPROFILE\fastcm-tts\venv\Scripts\python.exe" -c "import sys; print(sys.executable)"
+```
+
+macOS，逐行运行：
+
+```sh
+mkdir -p "$HOME/fastcm-tts"
+python3.12 -m venv "$HOME/fastcm-tts/venv"
+"$HOME/fastcm-tts/venv/bin/python" -m pip install -U pip
+"$HOME/fastcm-tts/venv/bin/python" -m pip install qwen-tts
+"$HOME/fastcm-tts/venv/bin/python" -c "import sys; print(sys.executable)"
+```
+
+Ubuntu，逐行运行：
+
+```sh
+sudo apt update
+sudo apt install python3 python3-venv python3-pip
+mkdir -p "$HOME/fastcm-tts"
+python3 -m venv "$HOME/fastcm-tts/venv"
+"$HOME/fastcm-tts/venv/bin/python" -m pip install -U pip
+"$HOME/fastcm-tts/venv/bin/python" -m pip install qwen-tts
+"$HOME/fastcm-tts/venv/bin/python" -c "import sys; print(sys.executable)"
+```
+
+复制最后一条命令输出的 Python 路径，下一步要用。安装如果失败，请检查 Python 版本和终端错误信息；CUDA 环境还需安装适合本机的 PyTorch，按 [PyTorch 官方选择器](https://pytorch.org/get-started/locally/)的指引操作。
+
+## 3. 在插件中配置并测试
+
+1. 在 **TTS 配置**选择 **新增配置 → 本地 TTS**。
+2. **Python 可执行文件**填入刚刚复制的路径。模型选择 `Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice`；这是较小的预设音色模型，首次使用会下载模型。音色填 `Ryan`，设备先选 **自动选择**。
+3. 点击 **测试语音合成**，输入测试文字并播放，确认后保存。不同设备的加载和合成速度不同。
+4. 在 **FastCM → 选项**中，为目标字段选择刚保存的 TTS 配置作为内容来源。模板留空时读取当前字段，并在文字后添加音频；例如填 `{{例句}}{{sound:例句}}` 可朗读例句字段。保存后先查询几条笔记测试。
+
+生成的音频保存在 Anki 媒体目录，可随媒体同步。若卡片没有显示或播放，请确认卡片模板包含对应字段。
+
+## 其他模型与自动化协助
+
+1.7B 模型通常需要更多内存；Base 用于参考音频克隆，参数与 CustomVoice 不同。模型选择、音色克隆和故障排查请看 [本地 TTS 使用说明](Local-TTS)。你也可以把本页链接发给熟悉电脑环境的 AI，请其根据系统、显卡和需求协助安装；执行命令前先检查内容，安装结果仍需在插件里测试。
