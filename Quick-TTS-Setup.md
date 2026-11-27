@@ -22,6 +22,28 @@
 
 如果你的插件没有这两个按钮，请先更新到包含此功能的版本，或按下方手动步骤设置，或请 Codex 将生成的配置保存成 JSON，再到 **插件设置 → 通用设置 → 导入配置**导入。
 
+## 粘贴的配置是什么样的？
+
+以下是本地 Qwen TTS 的**示例结构**。请使用 Codex 根据你的电脑生成的实际 Python 路径和参数，不要直接照抄示例路径：
+
+```json
+{
+  "name": "本地 Qwen3-TTS",
+  "provider": "qwen3",
+  "connection": "local",
+  "python": "C:\\ai-tts\\venv\\Scripts\\python.exe",
+  "model": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+  "voice": "Vivian",
+  "device": "auto",
+  "parameters": {
+    "load": {"dtype": "float32"},
+    "generate": {"language": "Auto"}
+  }
+}
+```
+
+脚本模式则使用 `provider: custom` 和 `connection: local-script`，同时提供 Python 可执行文件路径，以及脚本代码或脚本文件路径。返回代码时，在 JSON 的 `script` 字段中放入完整代码；插件会保存代码。脚本生成的 WAV 或 MP3 会被自动识别。
+
 ## 音色与自定义参数
 
 安装提示词会让 Codex 或其他工作平台说明：更换预设音色和使用音色克隆分别需要什么，并优先考虑适合日常使用的通用模型。你可以根据说明再决定模型和音色。
