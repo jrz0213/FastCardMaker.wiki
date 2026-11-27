@@ -14,11 +14,11 @@
 
 ![本地 TTS 配置界面，右侧为复制提示词与粘贴配置按钮](https://raw.githubusercontent.com/wiki/jrz0213/FastCardMaker/images/tts-local-setup.png)
 
-**脚本模式界面示例：**脚本模式会复制专用提示词，要求返回完整脚本和配置。生成的脚本代码也可以选择“脚本代码”手动粘贴。
+**脚本模式界面示例：**脚本模式会复制专用提示词，要求返回完整脚本和配置。脚本配置使用 `connection: local-script`，本地 Qwen 配置使用 `connection: local`。生成的脚本代码也可以选择“脚本代码”手动粘贴。
 
 ![TTS 脚本模式配置界面](https://raw.githubusercontent.com/wiki/jrz0213/FastCardMaker/images/tts-script-setup.png)
 
-**Python 可执行文件**是运行代码的程序，例如 Windows 虚拟环境中的 `python.exe`；**脚本地址**是负责生成音频的 `.py` 文件。两者用途不同。如果选择“脚本代码”，插件会保存脚本，无需手动指定脚本地址。Python 所在环境仍需安装模型依赖。
+**Python 可执行文件**是运行代码的程序，例如 Windows 虚拟环境中的 `python.exe`；下拉框会列出系统 PATH 中发现的 Python，也可以手动填写。**脚本地址**是负责生成音频的 `.py` 文件。两者用途不同。如果选择“脚本代码”，插件会保存脚本，无需手动指定脚本地址。Python 所在环境仍需安装模型依赖。
 
 如果你的插件没有这两个按钮，请先更新到包含此功能的版本，或按下方手动步骤设置，或请 Codex 将生成的配置保存成 JSON，再到 **插件设置 → 通用设置 → 导入配置**导入。
 
