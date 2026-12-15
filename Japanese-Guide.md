@@ -4,6 +4,31 @@
 
 Anki の「ツール → アドオン → アドオンを入手」で `962326418` を入力し、Anki を再起動します。
 
+## Claude Code CLI・Codex CLI でノートを作る
+
+1. [Claude Code](https://code.claude.com/docs/en/setup) または [Codex CLI](https://developers.openai.com/codex/cli/) をインストールし、ターミナルで `claude auth login` または `codex login` を実行します。
+2. Anki を再起動し、「FastCM → オプション → AI 設定 → 設定を新規作成」を開きます。「サービスのプリセット」で **Claude Code CLI** または **Codex CLI** を選択します。API キーの入力は不要です。
+3. モデル名を空欄にすると CLI の既定モデルを使います。利用可能なモデルを指定することもできます。設定を保存します。画面のパスは一例です。
+4. 「AI ノート一括作成」でこの設定と一問一答形式を選び、初期ノート数を 1 にします。「標準気圧で水は 100 °C で沸騰する」と入力し、「AI に送信」を押します。「プレビューしてノートを追加」でデッキとフィールドを設定し、プレビューを確認して追加します。
+
+フィールドの補完や辞書スクリプトの生成にも使えます。選択した資料、プロンプト、必要な会話履歴はサービスに送信され、利用枠を消費します。アドオンは CLI の認証情報を保存しません。
+
+![Claude Code CLI の設定](https://raw.githubusercontent.com/wiki/jrz0213/FastCardMaker/images/ja-claude.png)
+
+![Codex CLI の設定](https://raw.githubusercontent.com/wiki/jrz0213/FastCardMaker/images/ja-codex.png)
+
+「検出済み」は実行ファイルが見つかったことを示します。ログイン状態は `claude auth status` または `codex login status` で確認できます。未検出の場合は実行ファイルの場所を PATH に追加し、Anki を再起動して「再検出」を押します。Windows では .cmd ファイルだけでは検出できません。
+
+## TTS で好きな文章を読み上げる
+
+テスト画面で文章を入力し、合成して再生できます。ノートに保存する場合は、オプションでフィールドの入力元に TTS 設定を選び、音声テンプレートを入力して検索します。
+
+- 空欄なら現在のフィールドの末尾に音声を追加します。
+- `{{例文}}{{sound:例文}}` は例文の文字と音声を順に配置します。
+- `{{sound:"Good morning"}}` は指定した文章の音声だけを追加します。
+
+同じフィールド内の同じ文章は一回の処理で一度だけ合成します。クラウド TTS では読み上げる文章をサービスに送信します。CLI と TTS は別々に設定します。
+
 ## AI の設定とカード作成
 
 1. 「FastCM → オプション → AI 設定」を開き、サービス、API アドレス、API キー、モデルを設定して保存します。
